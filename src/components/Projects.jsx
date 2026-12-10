@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 
 // Make sure these match the exact file names in your assets/images folder!
-import rfcImg from "../assets/images/rfc.png";
-import interiorImg from "../assets/images/interior.png";
+import rfcImg from "../assets/images/rfc.webp";
+import interiorImg from "../assets/images/interior.webp";
 
 const projectsData = [
   {
@@ -88,7 +88,10 @@ export default function Projects() {
                   >
                     <img 
                       src={project.image} 
-                      alt={project.title} 
+                      alt={`${project.title} website screenshot`}
+                      loading="lazy"
+                      width="1600"
+                      height="766"
                       className="w-full h-auto object-cover object-center aspect-video"
                     />
                   </motion.div>
