@@ -2,24 +2,49 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiInstagram, FiLinkedin, FiMail, FiCheckCircle } from "react-icons/fi";
 
+// Messages are sent through Web3Forms (https://web3forms.com), which emails them to me.
+// The access key lives in .env.local as VITE_WEB3FORMS_KEY (see .env.example).
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+
 export default function Contact() {
-  const [formStatus, setFormStatus] = useState("idle"); // "idle", "sending", or "success"
+  const [formStatus, setFormStatus] = useState("idle"); // "idle", "sending", "success" or "error"
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormStatus("sending");
+    const form = e.target;
 
-    // Simulating a network request to show the animation
-    setTimeout(() => {
+    if (!WEB3FORMS_KEY) {
+      console.error("VITE_WEB3FORMS_KEY is not set, so the form cannot send.");
+      setFormStatus("error");
+      return;
+    }
+
+    setFormStatus("sending");
+    const data = Object.fromEntries(new FormData(form));
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data,
+          access_key: WEB3FORMS_KEY,
+          subject: `New portfolio message from ${data.name}`,
+        }),
+      });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message);
+
       setFormStatus("success");
-      e.target.reset(); // Clear the form
-      
-      // Reset the button back to normal after 3 seconds
-      setTimeout(() => {
-        setFormStatus("idle");
-      }, 3000);
-    }, 1500);
+      form.reset();
+      setTimeout(() => setFormStatus("idle"), 4000);
+    } catch (err) {
+      console.error("Contact form failed:", err);
+      setFormStatus("error");
+    }
   };
+
+  const isLocked = formStatus === "sending" || formStatus === "success";
 
   return (
     <section id="contact" className="bg-[#111] text-white px-6 md:px-16 lg:px-24 pt-16 lg:pt-24 pb-8 rounded-t-[2rem] lg:rounded-t-[3rem] relative z-20 mt-[-1.5rem]">
@@ -73,9 +98,9 @@ export default function Contact() {
               transition={{ delay: 0.4 }}
               className="flex items-center gap-4"
             >
-              <SocialLink href="https://github.com/alokmaurya1234" icon={<FiGithub size={20} />} />
-              <SocialLink href="https://www.linkedin.com/in/alok-maurya-/" icon={<FiLinkedin size={20} />} />
-              <SocialLink href="https://www.instagram.com/filmaloklife/" icon={<FiInstagram size={20} />} />
+              <SocialLink label="GitHub" href="https://github.com/alokmaurya1234" icon={<FiGithub size={20} />} />
+              <SocialLink label="LinkedIn" href="https://www.linkedin.com/in/alok-maurya-/" icon={<FiLinkedin size={20} />} />
+              <SocialLink label="Instagram" href="https://www.instagram.com/filmaloklife/" icon={<FiInstagram size={20} />} />
             </motion.div>
           </div>
 
@@ -89,49 +114,65 @@ export default function Contact() {
           >
             <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
               
+              {/* Hidden spam trap: real people never fill this in */}
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
               <div className="relative group">
-                <input 
-                  type="text" 
+                <label htmlFor="name" className="sr-only">Your name</label>
+                <input
+                  type="text"
                   id="name"
-                  placeholder="What's your name?" 
+                  name="name"
+                  placeholder="What's your name?"
                   className="w-full bg-transparent border-b border-white/20 pb-3 text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#811111] transition-colors duration-300 peer"
                   required
-                  disabled={formStatus === "sending" || formStatus === "success"}
+                  disabled={isLocked}
                 />
               </div>
 
               <div className="relative group">
-                <input 
-                  type="email" 
+                <label htmlFor="email" className="sr-only">Your email address</label>
+                <input
+                  type="email"
                   id="email"
-                  placeholder="Your email address" 
+                  name="email"
+                  placeholder="Your email address"
                   className="w-full bg-transparent border-b border-white/20 pb-3 text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#811111] transition-colors duration-300 peer"
                   required
-                  disabled={formStatus === "sending" || formStatus === "success"}
+                  disabled={isLocked}
                 />
               </div>
 
               <div className="relative group">
-                <textarea 
+                <label htmlFor="message" className="sr-only">Your message</label>
+                <textarea
                   id="message"
-                  placeholder="Tell me about your project..." 
+                  name="message"
+                  placeholder="Tell me about your project..."
                   rows="3"
                   className="w-full bg-transparent border-b border-white/20 pb-3 text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#811111] transition-colors duration-300 resize-none peer"
                   required
-                  disabled={formStatus === "sending" || formStatus === "success"}
+                  disabled={isLocked}
                 ></textarea>
               </div>
 
-              <button 
+              {formStatus === "error" && (
+                <p role="alert" className="text-sm text-red-400 -mt-4">
+                  Sorry, the message couldn't be sent. Please email me directly at{" "}
+                  <a href="mailto:alokmaurya908@gmail.com" className="underline">alokmaurya908@gmail.com</a>.
+                </p>
+              )}
+
+              <button
                 type="submit"
-                disabled={formStatus === "sending" || formStatus === "success"}
+                disabled={isLocked}
                 className={`self-start flex items-center gap-3 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-500 mt-2
                   ${formStatus === "success" 
                     ? "bg-green-600 text-white cursor-default" 
                     : "bg-[#811111] text-white hover:bg-white hover:text-[#111]"
                   }`}
               >
-                {formStatus === "idle" && <>Send Message <FiMail size={16} /></>}
+                {(formStatus === "idle" || formStatus === "error") && <>Send Message <FiMail size={16} /></>}
                 {formStatus === "sending" && "Sending..."}
                 {formStatus === "success" && <>Message Sent <FiCheckCircle size={16} /></>}
               </button>
@@ -163,9 +204,10 @@ export default function Contact() {
   );
 }
 
-const SocialLink = ({ href, icon }) => (
-  <a 
+const SocialLink = ({ href, icon, label }) => (
+  <a
     href={href}
+    aria-label={label}
     target="_blank"
     rel="noopener noreferrer"
     className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-gray-300 hover:bg-[#811111] hover:text-white hover:border-[#811111] transition-all duration-300"

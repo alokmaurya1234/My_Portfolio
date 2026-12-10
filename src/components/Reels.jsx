@@ -34,22 +34,33 @@ const reelsData = [
 const ReelCard = ({ data, index }) => {
   const videoRef = useRef(null);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [isMuted, setIsMuted] = useState(true); 
-  
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
   const isCenter = index === 1;
 
-  const handleMouseEnter = () => {
-    if (videoRef.current) videoRef.current.play();
+  // Desktop: play while the mouse is over the card.
+  // (Only for a real mouse, so a tap on a phone doesn't also trigger this.)
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === "mouse") videoRef.current?.play().catch(() => {});
   };
 
-  const handleMouseLeave = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
+  const handlePointerLeave = (e) => {
+    if (e.pointerType === "mouse") videoRef.current?.pause();
   };
 
-  const handleFlip = () => {
-    setIsFlipped(!isFlipped);
+  // Phones (and click on desktop): tap the video to play / pause
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
+
+  const handleFlip = (e) => {
+    e.stopPropagation();
+    setIsFlipped((flipped) => !flipped);
+    videoRef.current?.pause();
   };
 
   const toggleMute = (e) => {
@@ -59,8 +70,8 @@ const ReelCard = ({ data, index }) => {
 
   return (
     <div
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       className={`relative aspect-[9/16] cursor-pointer flex-shrink-0 transition-all duration-500 ease-out [perspective:1000px]
       ${
         isCenter 
@@ -77,7 +88,7 @@ const ReelCard = ({ data, index }) => {
         {/* ================= FRONT FACE (VIDEO) ================= */}
         <div
           className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-2xl bg-black [backface-visibility:hidden]"
-          onClick={handleFlip}
+          onClick={togglePlay}
         >
           <video
             ref={videoRef}
@@ -85,6 +96,9 @@ const ReelCard = ({ data, index }) => {
             muted={isMuted}
             loop
             playsInline
+            preload="metadata"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
             className="absolute inset-0 w-full h-full object-contain"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -92,18 +106,23 @@ const ReelCard = ({ data, index }) => {
           {/* Volume Toggle Button */}
           <button
             onClick={toggleMute}
+            aria-label={isMuted ? "Turn sound on" : "Turn sound off"}
             className="absolute bottom-4 right-4 z-20 p-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-colors"
           >
             {isMuted ? <FiVolumeX size={16} /> : <FiVolume2 size={16} />}
           </button>
 
-          {/* Info Icon */}
-          <div className="absolute top-4 right-4 z-20 p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white pointer-events-none">
+          {/* Info Button: flips the card to show details */}
+          <button
+            onClick={handleFlip}
+            aria-label={`About "${data.title}"`}
+            className="absolute top-4 right-4 z-20 p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-colors"
+          >
             <FiInfo size={16} />
-          </div>
+          </button>
 
-          {/* Center Play Indicator */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-100 hover:opacity-0 transition-opacity duration-300 pointer-events-none">
+          {/* Center Play Indicator (hidden while the video plays) */}
+          <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 pointer-events-none ${isPlaying ? "opacity-0" : "opacity-100"}`}>
             <div className={`flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm border border-white/30 ${isCenter ? 'w-16 h-16' : 'w-12 h-12'}`}>
               <svg width={isCenter ? "28" : "20"} height={isCenter ? "28" : "20"} viewBox="0 0 24 24" fill="white" stroke="none">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -117,10 +136,14 @@ const ReelCard = ({ data, index }) => {
           className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-2xl bg-[#811111] text-white p-6 lg:p-8 flex flex-col justify-center items-center text-center [backface-visibility:hidden] [transform:rotateY(180deg)]"
           onClick={handleFlip}
         >
-          {/* Close Icon */}
-          <div className="absolute top-4 right-4 z-20 p-2 bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white pointer-events-none">
+          {/* Close Button */}
+          <button
+            onClick={handleFlip}
+            aria-label="Back to video"
+            className="absolute top-4 right-4 z-20 p-2 bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-[#811111] transition-colors"
+          >
             <FiX size={16} />
-          </div>
+          </button>
 
           <h3 className="text-2xl lg:text-3xl font-semibold mb-4" style={{ fontFamily: "Cormorant Garamond" }}>
             {data.title}
