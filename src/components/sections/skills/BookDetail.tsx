@@ -17,9 +17,9 @@ interface BookDetailProps {
 }
 
 /** A book taken off the shelf and opened: what the technology is and where I used it. */
-export default function BookDetail({ book: folder, color, categoryLabel, onClose }: BookDetailProps) {
+export default function BookDetail({ book, color, categoryLabel, onClose }: BookDetailProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const status = skillStatusLabels[folder.status];
+  const status = skillStatusLabels[book.status];
 
   // move focus into the open book, and let Escape close it
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function BookDetail({ book: folder, color, categoryLabel, onClose
     <motion.div
       id="skill-book-detail"
       role="region"
-      aria-label={`${folder.name} details`}
+      aria-label={`${book.name} details`}
       initial={{ opacity: 0, y: 90, rotate: -2 }}
       animate={{ opacity: 1, y: 0, rotate: 0 }}
       exit={{ opacity: 0, y: 60, rotate: 1 }}
@@ -47,13 +47,13 @@ export default function BookDetail({ book: folder, color, categoryLabel, onClose
       <div className="flex items-start justify-between gap-4 border-b border-ink/15 pb-4">
         <div>
           <p className="label-mono text-ink/55">{categoryLabel}</p>
-          <h3 className="mt-2 text-h3 font-semibold">{folder.name}</h3>
+          <h3 className="mt-2 text-h3 font-semibold">{book.name}</h3>
         </div>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label={`Close ${folder.name} and put it back`}
+          aria-label={`Close ${book.name} and put it back`}
           className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/25 transition-colors hover:bg-ink hover:text-paper"
         >
           <FiX />
@@ -61,15 +61,15 @@ export default function BookDetail({ book: folder, color, categoryLabel, onClose
       </div>
 
       <p className="label-mono mt-4 flex items-center gap-2 text-ink/75">
-        <StatusMark status={folder.status} />
+        <StatusMark status={book.status} />
         {status.label} — {status.description}
       </p>
-      <p className="mt-4 max-w-lg text-lead text-ink/80">{folder.note}</p>
+      <p className="mt-4 max-w-lg text-lead text-ink/80">{book.note}</p>
 
       <div className="mt-6">
         <p className="label-mono text-ink/55">Used in</p>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {folder.usedIn.map((usage) => {
+          {book.usedIn.map((usage) => {
             const isExternal = usage.href.startsWith("http");
             return (
               <li key={usage.label}>

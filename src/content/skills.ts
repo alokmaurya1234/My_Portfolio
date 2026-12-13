@@ -17,7 +17,7 @@ const BACKEND = { label: "advance-backend", href: `${GITHUB}/advance-backend` };
 const AYU = { label: "Ayu AI assistant", href: `${GITHUB}/ayu-ai-assistant` };
 const GENAI = { label: "generative-ai-learning", href: `${GITHUB}/generative-ai-learning` };
 
-export const skillOrganizers: SkillShelf[] = [
+export const skillShelves: SkillShelf[] = [
   {
     id: "interface",
     name: "Interface Studio",

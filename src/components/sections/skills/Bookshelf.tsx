@@ -5,7 +5,7 @@ import type { SkillShelf } from "@/types/content";
 import StatusMark from "./StatusMark";
 
 interface BookshelfProps {
-  organizer: SkillShelf;
+  shelf: SkillShelf;
   /** "01", shown on the shelf's label plate */
   number: string;
   openBook: string | null;
@@ -14,14 +14,14 @@ interface BookshelfProps {
 
 /** Cover colours, in the order books stand on the shelf */
 export const BOOK_COLORS = [
-  "bg-folder-1",
-  "bg-folder-2",
-  "bg-folder-3",
-  "bg-folder-4",
-  "bg-folder-5",
-  "bg-folder-6",
-  "bg-folder-7",
-  "bg-folder-8",
+  "bg-book-1",
+  "bg-book-2",
+  "bg-book-3",
+  "bg-book-4",
+  "bg-book-5",
+  "bg-book-6",
+  "bg-book-7",
+  "bg-book-8",
 ] as const;
 
 export const bookColor = (index: number) => BOOK_COLORS[index % BOOK_COLORS.length] ?? BOOK_COLORS[0];
@@ -60,15 +60,15 @@ const DECOR = ["bands", "block", "bands", "none", "block", "bands", "block", "no
  * Hover or focus pulls a book up a little; clicking takes it out and opens the detail card.
  * The last book tips over and rests on its neighbour, pivoting on its bottom corner.
  */
-export default function Bookshelf({ organizer, number, openBook, onOpen }: BookshelfProps) {
-  const last = organizer.books.length - 1;
+export default function Bookshelf({ shelf, number, openBook, onOpen }: BookshelfProps) {
+  const last = shelf.books.length - 1;
 
   return (
     <div className="[--shelf-h:17rem] [--unit:0.6rem] sm:[--unit:0.8rem] md:[--shelf-h:22rem] md:[--unit:1.05rem] xl:[--unit:1.3rem]">
       {/* the shelf box: dark back wall, books, wooden plank */}
       <div className="relative rounded-t-lg bg-wood-dark/80 px-3 pt-6 shadow-[inset_0_14px_30px_-10px_rgba(0,0,0,0.6)] md:px-6">
-        <ul className="flex h-(--shelf-h) items-end justify-center gap-[0.2rem]" aria-label={`${organizer.name} books`}>
-          {organizer.books.map((book, index) => {
+        <ul className="flex h-(--shelf-h) items-end justify-center gap-[0.2rem]" aria-label={`${shelf.name} books`}>
+          {shelf.books.map((book, index) => {
             const shape = SHAPES[index % SHAPES.length] ?? SHAPES[0];
             const decor = DECOR[index % DECOR.length] ?? "none";
             const isOpen = openBook === book.name;
@@ -112,7 +112,7 @@ export default function Bookshelf({ organizer, number, openBook, onOpen }: Books
       <div className="relative h-8 rounded-b-md bg-gradient-to-b from-wood-light to-wood shadow-[0_24px_40px_-18px_rgba(0,0,0,0.7)] md:h-10">
         <span className="absolute inset-x-0 top-0 h-px bg-paper/30" />
         <span className="label-mono absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-paper/90 px-3 py-0.5 text-[0.65rem] text-ink/70">
-          {number} — {organizer.name}
+          {number} — {shelf.name}
         </span>
       </div>
     </div>

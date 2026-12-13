@@ -4,7 +4,7 @@
 |---|---|---|
 | Fixed header with numbered nav + active section | `layout/SiteHeader`, `hooks/useActiveSection` | 0.95rem links with an underline on the active section; blurred background after 24px of scroll |
 | Full-screen phone menu | `layout/MobileMenu` | Clip-path reveal, Escape closes, page scroll locked while open |
-| Hero "cover slide" | `sections/hero/Hero`, `HeroStage` | Giant ALOK / MORIYA with the avatar in front; short intro (`profile.intro`); scroll cue; CSS rise-in; mouse parallax (desktop) |
+| Hero "cover slide" | `sections/hero/Hero`, `HeroStage` | Giant ALOK / MORIYA with the avatar in front; short intro (`profile.intro`); scroll cue; tilted pop-in letters (CSS); mouse parallax (desktop) |
 | Mini Alok scroll guide | `mascot/ScrollGuide`, `mascot/Chibi`, content in `content/guide.ts` | Chibi in the bottom-right corner; a tip and pose per section, auto-hides after 7s, click to show again, × to close |
 | Stickers | `mascot/Sticker` (via `SectionHeading sticker=…`) | Die-cut chibi stickers next to About, Reels, Process headings and on the GitHub card; md+ only |
 | About | `sections/about/About` | Statement, intro, metrics, "Off-screen" interests |

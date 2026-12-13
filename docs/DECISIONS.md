@@ -29,7 +29,7 @@
 
 ## 2026-12-13 — Skill archive, with statuses backed by evidence
 **Context:** Alok's brief asked for a Skills section shaped like a wooden organizer full of folders (Pinterest reference), and for no invented skill levels.
-**Decision:** Five organizers of folders in pure CSS (no 3D library). Instead of percentages, each skill has a status taken from his public repos and live sites: shipped (live/published), built (personal project), exploring (learning experiments). Technologies without evidence (e.g. Supabase, Ollama) were left out. The About skills list was removed to avoid repeating it.
+**Decision:** Five organizers of folders in pure CSS (no 3D library). Instead of percentages, each skill has a status taken from his public repos and live sites: shipped (live/published), built (personal project), exploring (learning experiments). Technologies without evidence (e.g. Supabase, Ollama) were left out. The About skills list was removed to avoid repeating it. *(v2.3: the organizers became bookshelves with one book per skill; same data and statuses.)*
 **Also:** Interiorveerji's stack was corrected to what its repo uses (React, Tailwind, React Router, Vite).
 **Trade-off:** The archive needs updating by hand when Alok uses something new.
 

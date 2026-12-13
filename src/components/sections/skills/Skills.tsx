@@ -1,6 +1,6 @@
 import Doodle from "@/components/decor/Doodle";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { skillOrganizers } from "@/content/skills";
+import { skillShelves } from "@/content/skills";
 import SkillArchive from "./SkillArchive";
 
 interface SkillsProps {
@@ -31,7 +31,7 @@ export default function Skills({ index }: SkillsProps) {
             </>
           }
         />
-        <SkillArchive organizers={skillOrganizers} />
+        <SkillArchive shelves={skillShelves} />
       </div>
     </section>
   );

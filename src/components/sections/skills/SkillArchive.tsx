@@ -10,60 +10,60 @@ import Bookshelf, { bookColor } from "./Bookshelf";
 import StatusMark from "./StatusMark";
 
 interface SkillArchiveProps {
-  organizers: SkillShelf[];
+  shelves: SkillShelf[];
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The interactive part of the Skills section: pick an organizer (category) from the index,
+ * The interactive part of the Skills section: pick a shelf (category) from the index,
  * then take a book (technology) off the shelf to read about it.
  */
-export default function SkillArchive({ organizers }: SkillArchiveProps) {
+export default function SkillArchive({ shelves }: SkillArchiveProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [openFolder, setOpenFolder] = useState<string | null>(null);
+  const [openBook, setOpenBook] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   // put the book back and return keyboard focus to it
-  const closeFolder = useCallback(() => {
-    const name = openFolder;
-    setOpenFolder(null);
+  const closeBook = useCallback(() => {
+    const name = openBook;
+    setOpenBook(null);
     if (!name) return;
     requestAnimationFrame(() =>
       panelRef.current?.querySelector<HTMLButtonElement>(`[data-book="${CSS.escape(name)}"]`)?.focus(),
     );
-  }, [openFolder]);
+  }, [openBook]);
 
-  const organizer = organizers[activeIndex];
-  if (!organizer) return null;
-  const openIndex = organizer.books.findIndex((folder) => folder.name === openFolder);
-  const folder = organizer.books[openIndex];
+  const shelf = shelves[activeIndex];
+  if (!shelf) return null;
+  const openIndex = shelf.books.findIndex((book) => book.name === openBook);
+  const book = shelf.books[openIndex];
 
-  const selectOrganizer = (index: number) => {
+  const selectShelf = (index: number) => {
     setActiveIndex(index);
-    setOpenFolder(null);
+    setOpenBook(null);
   };
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      {/* Index of organizers */}
+      {/* Index of shelves */}
       <div className="min-w-0 lg:col-span-4">
         <div
           role="tablist"
           aria-label="Skill categories"
           className="-mx-(--page-pad) flex gap-2 overflow-x-auto px-(--page-pad) pb-2 [scrollbar-width:none] lg:mx-0 lg:block lg:space-y-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
         >
-          {organizers.map((item, index) => {
+          {shelves.map((item, index) => {
             const isActive = index === activeIndex;
             return (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
-                id={`organizer-tab-${item.id}`}
+                id={`shelf-tab-${item.id}`}
                 aria-selected={isActive}
-                aria-controls="organizer-panel"
-                onClick={() => selectOrganizer(index)}
+                aria-controls="shelf-panel"
+                onClick={() => selectShelf(index)}
                 className={`group flex shrink-0 items-baseline gap-3 rounded-full border px-4 py-2 text-left transition-colors duration-300 lg:w-full lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-4 ${
                   isActive ? "border-paper bg-paper text-ink lg:bg-transparent lg:text-paper" : "border-line-light text-paper/60 hover:text-paper"
                 } lg:border-line-light`}
@@ -78,14 +78,14 @@ export default function SkillArchive({ organizers }: SkillArchiveProps) {
 
         <AnimatePresence mode="wait">
           <motion.p
-            key={organizer.id}
+            key={shelf.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: DURATION.fast, ease: EASE_OUT_EXPO }}
             className="mt-6 hidden text-paper/70 lg:block"
           >
-            {organizer.focus}: {organizer.books.length} books. Pick one off the shelf.
+            {shelf.focus}: {shelf.books.length} books. Pick one off the shelf.
           </motion.p>
         </AnimatePresence>
 
@@ -101,28 +101,28 @@ export default function SkillArchive({ organizers }: SkillArchiveProps) {
         </ul>
       </div>
 
-      {/* The organizer box */}
-      <div ref={panelRef} id="organizer-panel" role="tabpanel" aria-labelledby={`organizer-tab-${organizer.id}`} className="relative min-w-0 lg:col-span-8">
+      {/* The bookshelf */}
+      <div ref={panelRef} id="shelf-panel" role="tabpanel" aria-labelledby={`shelf-tab-${shelf.id}`} className="relative min-w-0 lg:col-span-8">
         <AnimatePresence mode="wait">
           <motion.div
-            key={organizer.id}
+            key={shelf.id}
             initial={{ opacity: 0, x: 60, rotate: 1.5 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
             exit={{ opacity: 0, x: -60, rotate: -1.5 }}
             transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
           >
-            <Bookshelf organizer={organizer} number={pad(activeIndex + 1)} openBook={openFolder} onOpen={setOpenFolder} />
+            <Bookshelf shelf={shelf} number={pad(activeIndex + 1)} openBook={openBook} onOpen={setOpenBook} />
           </motion.div>
         </AnimatePresence>
 
         <AnimatePresence>
-          {folder && (
+          {book && (
             <BookDetail
-              key={folder.name}
-              book={folder}
+              key={book.name}
+              book={book}
               color={bookColor(openIndex)}
-              categoryLabel={`${pad(activeIndex + 1)} — ${organizer.name}`}
-              onClose={closeFolder}
+              categoryLabel={`${pad(activeIndex + 1)} — ${shelf.name}`}
+              onClose={closeBook}
             />
           )}
         </AnimatePresence>

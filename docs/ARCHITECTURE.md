@@ -24,7 +24,7 @@ src/app/page.tsx        <Hero/> <About/> <Work/> <Reels/> <Process/> <Contact/>
 | `sections/hero/HeroStage` | Mouse parallax + avatar entrance |
 | `sections/work/ProjectBook` | Pinned page-flip book (desktop) / swipe row (phones) |
 | `mascot/ScrollGuide` | Shows a tip for the section on screen |
-| `sections/skills/SkillArchive` | Selected organizer + open book state, focus handling |
+| `sections/skills/SkillArchive` | Selected shelf + open book state, focus handling |
 | `sections/reels/ReelCard` | Video play / pause / mute |
 | `sections/contact/ContactForm` | Form state and submission |
 | `ui/Reveal` | Fade-in when scrolled into view |
@@ -48,7 +48,7 @@ Tailwind CSS 4 with tokens in `@theme` (`src/app/globals.css`), including the ty
 `sticker-outline`, and a `short:` variant for screens under 860px tall.
 
 ## Animation
-- CSS keyframes for the hero's first paint (`animate-rise-in`, `animate-fade-up`): no JS needed.
+- CSS keyframes for the hero's first paint (`animate-pop-in` letters, `animate-fade-up`): no JS needed.
 - Motion for scroll-triggered reveals, scroll-linked slides, mouse parallax and the menu.
 - Shared timing constants in `src/lib/motion.ts`.
 - Reduced motion: `MotionConfig reducedMotion="user"`, `useReducedMotion()` for scroll/pointer effects, and a CSS media query that neutralises keyframes.

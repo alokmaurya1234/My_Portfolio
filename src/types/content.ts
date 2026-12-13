@@ -86,7 +86,7 @@ export interface SkillUsage {
   href: string;
 }
 
-/** One folder in the skill archive */
+/** One book (technology) on a skill shelf */
 export interface SkillBook {
   name: string;
   status: SkillStatus;
@@ -95,7 +95,7 @@ export interface SkillBook {
   usedIn: SkillUsage[];
 }
 
-/** One organizer box in the skill archive: a category of skills */
+/** One bookshelf in the skill archive: a category of skills */
 export interface SkillShelf {
   id: string;
   name: string;

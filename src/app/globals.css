@@ -44,18 +44,18 @@
   --text-nav: 1.0625rem;
   --text-nav--line-height: 1;
 
-  /* Skill archive: maroon desk, wooden organizer, warm paper folders */
+  /* Skill archive: maroon desk, wooden bookshelf, warm paper book covers */
   --color-wood: #8a5434;
   --color-wood-light: #a8693f;
   --color-wood-dark: #4f2b17;
-  --color-folder-1: #f3f1ec;
-  --color-folder-2: #e8d5b5;
-  --color-folder-3: #ecd3cd;
-  --color-folder-4: #d9b8a0;
-  --color-folder-5: #f0e2c4;
-  --color-folder-6: #dcc3b8;
-  --color-folder-7: #e9e0d2;
-  --color-folder-8: #d7a99a;
+  --color-book-1: #f3f1ec;
+  --color-book-2: #e8d5b5;
+  --color-book-3: #ecd3cd;
+  --color-book-4: #d9b8a0;
+  --color-book-5: #f0e2c4;
+  --color-book-6: #dcc3b8;
+  --color-book-7: #e9e0d2;
+  --color-book-8: #d7a99a;
 
   /* Mascot (chibi Alok) colours */
   --color-skin: #f2cba8;
@@ -137,15 +137,6 @@
 }
 
 /* Entrance animation done in CSS (no JavaScript needed): used by the hero */
-@keyframes rise-in {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -155,10 +146,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@utility animate-rise-in {
-  animation: rise-in 1s var(--ease-out-expo) both;
 }
 
 /* Hero letters popping in, each keeping its own tilt (set with the CSS rotate property) */
