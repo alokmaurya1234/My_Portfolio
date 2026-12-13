@@ -5,23 +5,20 @@ My personal portfolio website. I'm a web developer and content creator based in 
 **Live site:** coming soon
 
 ## Sections
-- **Home**: intro, call-to-action buttons and quick stats
-- **About**: who I am, plus my skills
-- **Projects**: websites I've built
+- **Cover**: my name and anime avatar
+- **About**: who I am, metrics, skills and what I do off-screen
+- **Work**: projects presented like slides in a deck
 - **Reels**: short-form video work
-- **Services**: website development, content creation, brand presence
 - **Process**: how I work with clients
 - **Contact**: get in touch
 
 ## Built with
-- [React](https://react.dev/) + [Vite](https://vite.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://motion.dev/) for animations
-- [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
-- [react-countup](https://github.com/glennreyes/react-countup) and [react-icons](https://react-icons.github.io/react-icons/)
+- [Next.js 16](https://nextjs.org/) (App Router) + [React 19](https://react.dev/) + TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Motion](https://motion.dev/) for animations
 
 ## Run it locally
-You need [Node.js](https://nodejs.org/) installed.
+You need [Node.js](https://nodejs.org/) 20.9 or newer.
 
 ```bash
 git clone https://github.com/alokmaurya1234/My_Portfolio.git
@@ -30,22 +27,27 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173 in your browser.
+Then open http://localhost:3000 in your browser.
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the site locally |
-| `npm run build` | Build the final version into `dist/` |
-| `npm run preview` | Preview the built version |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
 | `npm run lint` | Check the code for mistakes |
+| `npm run typecheck` | Check TypeScript types |
+
+The contact form opens WhatsApp with the visitor's message; set the number in `src/content/profile.ts` (no API keys needed).
 
 ## Project structure
 ```
 src/
-  App.jsx          puts all sections together
-  components/      one file per section (Hero, About, Projects, ...)
-  hooks/           useLenis.js (smooth scroll)
-  assets/          images and videos
+  app/          layout, page, global styles + design tokens
+  components/   layout, sections (hero, about, work, reels, process, contact), ui
+  content/      all text, projects, reels and links (edit these to update the site)
+  types/        TypeScript types for the content
+public/         avatar, images and videos
+docs/           architecture, decisions, status
 ```
 
 ## Contact
