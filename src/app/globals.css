@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* short: laptop screens with little height (used to fit the pinned project scroller) */
+@custom-variant short (@media (max-height: 860px));
+
+/*
+  Design tokens. Every colour, font and easing used by the site lives here.
+  Tailwind generates classes from them: bg-paper, text-brand, border-line, font-mono, ease-out-expo...
+*/
+@theme inline {
+  --color-paper: #f3f1ec;
+  --color-paper-deep: #e8e3d9;
+  --color-ink: #111111;
+  --color-ink-soft: #2a2a2a;
+  --color-brand: #811111;
+  --color-brand-dark: #630b0b;
+  --color-brand-soft: #ecd3cd;
+  --color-line: rgb(17 17 17 / 0.14);
+  --color-line-light: rgb(243 241 236 / 0.16);
+
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*
+    Type scale. Every heading/text size on the site comes from here, so the hierarchy stays consistent.
+    Usage: text-display, text-h2, text-h3, text-lead, text-nav
+  */
+  --text-display: clamp(3.5rem, 18vw, 20rem);
+  --text-display--line-height: 0.82;
+  --text-display--letter-spacing: -0.04em;
+  --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h2--line-height: 0.98;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.9rem, 3.2vw, 3.25rem);
+  --text-h3--line-height: 1;
+  --text-h3--letter-spacing: -0.03em;
+  --text-lead: clamp(1.125rem, 1.35vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.01em;
+  --text-nav: 1.0625rem;
+  --text-nav--line-height: 1;
+
+  /* Skill archive: maroon desk, wooden bookshelf, warm paper book covers */
+  --color-wood: #8a5434;
+  --color-wood-light: #a8693f;
+  --color-wood-dark: #4f2b17;
+  --color-book-1: #f3f1ec;
+  --color-book-2: #e8d5b5;
+  --color-book-3: #ecd3cd;
+  --color-book-4: #d9b8a0;
+  --color-book-5: #f0e2c4;
+  --color-book-6: #dcc3b8;
+  --color-book-7: #e9e0d2;
+  --color-book-8: #d7a99a;
+
+  /* Mascot (chibi Alok) colours */
+  --color-skin: #f2cba8;
+  --color-skin-shade: #e0a983;
+  --color-hair: #2b1a12;
+  --color-shirt: #1c1c1f;
+  --color-pants: #3b3b40;
+  --color-tee: #f4f0e8;
+}
+
+/* Page container: one max width and side padding for every section */
+@utility container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* Accent words: editorial serif italic inside bold headings ("filed by hand.") */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase monospace label, used for slide indexes and meta text */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  :root {
+    /* side padding of every section; also used to line up absolutely positioned layers */
+    --page-pad: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  /* Paper grain over the whole site: tiny specks from an SVG noise filter, never blocks clicks */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+  }
+
+  /* Sections are scroll targets for the nav: leave room for the fixed header */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Entrance animation done in CSS (no JavaScript needed): used by the hero */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero letters popping in, each keeping its own tilt (set with the CSS rotate property) */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(45%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-pop-in {
+  animation: pop-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+}
+
+/* Die-cut sticker look: white outline + soft shadow around any shape */
+@utility sticker-outline {
+  filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff)
+    drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 10px 14px rgb(17 17 17 / 0.18));
+}
+
+/* Mascot: blinking eyes and a waving arm (pure CSS, so stickers need no JavaScript) */
+@keyframes chibi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes chibi-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15%, 45% { transform: rotate(-16deg); }
+  30% { transform: rotate(10deg); }
+}
+
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@utility animate-chibi-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 4.5s infinite;
+}
+
+@utility animate-chibi-wave {
+  transform-box: fill-box;
+  transform-origin: 15% 90%;
+  animation: chibi-wave 2.4s ease-in-out infinite;
+}
+
+@utility animate-scroll-cue {
+  animation: scroll-cue 2s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
