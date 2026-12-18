@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 — 2026-12-18
+### Added
+- Vercel Web Analytics (`@vercel/analytics`): anonymous visitor and page-view counts, no cookies. View in Vercel → my-portfolio → Analytics.
+
 ## 2.3.0 — 2026-12-13 (branch `redesign/v2`, not merged yet)
 ### Added
 - New AM logo (header + browser tab icon).
