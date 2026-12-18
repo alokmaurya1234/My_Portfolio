@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <ScrollGuide />
         </MotionProvider>
+        {/* Vercel Web Analytics: anonymous visitor counts, no cookies */}
+        <Analytics />
       </body>
     </html>
   );
